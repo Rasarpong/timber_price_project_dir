@@ -1,0 +1,44 @@
+---
+title: "timber_prices_research"
+author: "RA-Sarpong & K. Annan"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r}
+setwd("~/Library/CloudStorage/OneDrive-Personal/OSU - Applied Economics/Research/timber_prices_research")
+```
+
+```{r}
+pacman::p_load(tidyr, dplyr, readxl)
+```
+
+
+```{r}
+tim_dt <- read.csv("panel_dt.csv")|> select(-X)
+
+timb_prices_dt <- read_excel("Average_stumpage_prices_of_timber_sold_in_OR 2.xlsx") |>
+  filter(Year>1989)|>
+  select(1:7) |>
+  mutate(or_price = (`Western_Oregon_price ($/MBF)`+ `Eastern_Oregon_price ($/MBF)`)/2,
+         wa_price = (`Western_Washington_prices  ($/MBF)` + `Eastern_Washington_prices  ($/MBF)`)/2)|>
+  rename("MT" = `Montana_prices (($/MBF)`,
+         "ID" = `Idaho_prices (($/MBF)`,
+         "OR" = or_price,
+         "WA" = wa_price,
+         "year" = Year)|>
+  select(-`Western_Oregon_price ($/MBF)`, -`Eastern_Oregon_price ($/MBF)`, -`Western_Washington_prices  ($/MBF)`, -`Eastern_Washington_prices  ($/MBF)`)
+
+
+
+
+price_dt <- gather(timb_prices_dt, State, timb_price, MT, ID, OR, WA)
+
+
+full_dt <- left_join(tim_dt,price_dt, by=c("year", "State"))
+
+
+write_csv(full_dt,  "full_emp_price_dt.csv")
+
+```
+
