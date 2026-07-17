@@ -6,7 +6,9 @@ output: html_document
 ---
 
 ```{r}
-setwd("~/Library/CloudStorage/OneDrive-Personal/OSU - Applied Economics/Research/timber_prices_research")
+#setwd("~/Library/CloudStorage/OneDrive-Personal/OSU - Applied Economics/Research/timber_prices_research")
+
+setwd("C:/Users/annan/Box/timber_prices_research/timber-price-proj")
 ```
 
 ```{r}
@@ -38,7 +40,6 @@ price_dt <- gather(timb_prices_dt, State, timb_price, MT, ID, OR, WA)
 full_dt <- left_join(tim_dt,price_dt, by=c("year", "State"))
 
 
-write_csv(full_dt,  "full_emp_price_dt.csv")
 
 ```
 
